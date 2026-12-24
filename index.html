@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Harmony Hive — a self-contained local demo of spiritual, musical and wellness experiences.">
+<title>Harmony Hive — Together in Balance</title>
+<link rel="icon" type="image/webp" href="assets/images/e517ca15e95c28121819.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<noscript><p style="padding:20px">Enable JavaScript in your browser to use Harmony Hive.</p></noscript>
+<template id="hiveAccountTemplate">
+<header class="account-header">
+ <div class="shell account-nav">
+  <a href="#home" class="brand" aria-label="Harmony Hive home"><img src="assets/images/e517ca15e95c28121819.webp" alt=""><span><strong>Harmony</strong><small>H I V E</small></span></a>
+  <a href="#events" class="btn outline account-back" id="accountBack" hidden>Explore events</a>
+ </div>
+</header>
+<main class="account-main">
+ <div class="account-visual">
+   <div class="account-visual-content">
+     <img class="account-mark" src="assets/images/e517ca15e95c28121819.webp" alt="">
+     <h1>Find your harmony.<br><em>Make it yours.</em></h1>
+     <p>Discover inspiring voices, soulful performances and mindful experiences. Keep your favourites and upcoming plans together.</p>
+   </div>
+ </div>
+ <section class="account-panel" aria-label="Harmony Hive account">
+  <div class="account-card">
+   <div id="authSection">
+    <h2 id="authTitle">Create your account</h2>
+    <p id="authSubtitle" class="account-subtitle">Create a demo account to access Harmony Hive.</p>
+    <div class="account-tabs" role="group" aria-label="Account options">
+     <button type="button" id="signinTab" aria-pressed="false">Sign in</button>
+     <button type="button" id="signupTab" aria-pressed="true">Create account</button>
+    </div>
+    <p class="account-demo-notice"><strong>Demo account only.</strong> Use sample contact details. Tap Generate demo OTP and the six-digit code will appear on this screen immediately. No SMS or email is sent.</p>
+
+    <form id="signupForm" novalidate>
+      <label class="account-field" for="signupName">Full name</label>
+      <input class="account-input" id="signupName" name="name" type="text" maxlength="60" required autocomplete="name" placeholder="Enter your name">
+      <label class="account-field" for="signupEmail">Email address</label>
+      <input class="account-input" id="signupEmail" name="email" type="email" maxlength="160" required autocomplete="email" placeholder="name@example.com">
+      <label class="account-field" for="signupPhone">Mobile number</label>
+      <div class="phone-input"><span>+91</span><input id="signupPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" required placeholder="10-digit mobile number"></div>
+      <label class="account-field" for="signupCity">Preferred city <span>(optional)</span></label>
+      <select class="account-input" id="signupCity" name="city"><option value="">Select a city</option></select>
+      <fieldset class="verification-options"><legend>Verify using</legend>
+        <label><input type="radio" name="signupMethod" value="email" checked> Email</label>
+        <label><input type="radio" name="signupMethod" value="phone"> Mobile</label>
+      </fieldset>
+      <button class="btn primary account-submit" type="button" id="generateSignupOTP">Generate demo OTP</button>
+    </form>
+
+    <form id="signinForm" novalidate hidden>
+      <fieldset class="verification-options signin-method"><legend>Sign in using</legend>
+        <label><input type="radio" name="signinMethod" value="email" checked> Email</label>
+        <label><input type="radio" name="signinMethod" value="phone"> Mobile</label>
+      </fieldset>
+      <div id="signinEmailField"><label class="account-field" for="signinEmail">Email address</label><input class="account-input" id="signinEmail" name="email" type="email" maxlength="160" required autocomplete="email" placeholder="name@example.com"></div>
+      <div id="signinPhoneField" hidden><label class="account-field" for="signinPhone">Mobile number</label><div class="phone-input"><span>+91</span><input id="signinPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" disabled placeholder="10-digit mobile number"></div></div>
+      <button class="btn primary account-submit" type="button" id="generateSigninOTP">Generate demo OTP</button>
+      <p class="account-bottom">New to Harmony Hive? <button class="text-button" type="button" id="switchToSignup">Create a demo account</button></p>
+    </form>
+    <p class="account-error" id="authError" role="alert" hidden></p>
+   </div>
+
+   <div id="otpSection" hidden>
+    <button class="text-button account-edit" type="button" id="backToDetails">Edit details</button>
+    <div class="verify-icon" aria-hidden="true">✓</div>
+    <h2>Verify your demo OTP</h2>
+    <p id="otpDestination" class="account-subtitle"></p>
+    <div class="otp-display"><span>Demo verification code</span><strong id="demoCode" role="status" aria-live="polite"></strong><p>This code is displayed for testing. No message has been sent.</p></div>
+    <form id="otpForm" novalidate>
+      <label class="account-field" for="otpInput">Enter 6-digit code</label>
+      <input class="account-input otp-input" id="otpInput" name="otp" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" required placeholder="000000">
+      <p id="otpError" class="account-error" role="alert" hidden></p>
+      <button class="btn primary account-submit" type="button" id="verifyDemoOTP">Verify &amp; continue</button>
+    </form>
+    <p class="otp-timer"><span id="otpExpiry"></span> <button type="button" class="text-button" id="resendOTP" disabled>Generate new code</button></p>
+   </div>
+
+   <div id="profileSection" hidden>
+    <div class="profile-intro"><div class="profile-avatar" id="profileInitials" aria-hidden="true"></div><div><h2 id="profileGreeting">Your account</h2><p class="account-subtitle">Your Harmony Hive demo profile</p></div></div>
+    <div class="profile-stats">
+     <a href="#bookings"><strong id="profileBookingCount">0</strong><span>My bookings</span></a>
+     <a href="#saved"><strong id="profileSavedCount">0</strong><span>Saved events</span></a>
+    </div>
+    <form id="profileForm">
+     <label class="account-field" for="profileName">Full name</label>
+     <input class="account-input" id="profileName" name="name" type="text" maxlength="60" required autocomplete="name">
+     <label class="account-field" for="profileEmail">Email address</label>
+     <input class="account-input" id="profileEmail" type="email" readonly>
+     <label class="account-field" for="profilePhone">Mobile number</label>
+     <input class="account-input" id="profilePhone" type="tel" readonly>
+     <label class="account-field" for="profileCity">Preferred city</label>
+     <select class="account-input" id="profileCity" name="city"><option value="">Select a city</option></select>
+     <p id="profileNotice" class="account-success" role="status" hidden></p>
+     <button class="btn primary account-submit" type="submit">Save profile</button>
+    </form>
+    <a class="btn outline account-submit" href="#events">Explore events</a>
+    <button class="btn outline account-submit" type="button" id="signOut">Sign out</button>
+    <p class="account-bottom">This is a browser-only demo, not a verified account.</p>
+    <button class="text-button delete-profile" type="button" id="deleteProfile">Remove demo profile from this browser</button>
+    <div class="delete-confirm" id="deleteConfirm" hidden><p>This removes this profile and its locally saved bookings and favourites.</p><button class="btn primary" type="button" id="confirmDelete">Remove profile</button><button class="btn outline" type="button" id="cancelDelete">Cancel</button></div>
+   </div>
+  </div>
+  <p class="account-footer">Harmony Hive · Together in balance</p>
+ </section>
+</main>
+</template>
+<template id="hiveAppTemplate">
+<header>
+  <div class="topline"><div class="shell top-inner"><span>✦ &nbsp; Together in balance</span><span>Celebrate culture. Cultivate connection.</span><button id="topBookings" class="plain">My bookings <span id="bookingCount"></span></button></div></div>
+  <div class="shell nav">
+    <a href="#" class="brand" aria-label="Harmony Hive home"><img src="assets/images/e517ca15e95c28121819.webp" alt=""><span><strong>Harmony</strong><small>H I V E</small></span></a>
+    <nav id="navLinks" aria-label="Main navigation"><a class="active" href="#">Home</a><a href="#experiences">Experiences</a><a href="#events">Events</a><a href="#people">Speakers & Artists</a><a href="#about">About</a></nav>
+    <div class="nav-actions">
+      <button class="location-button" id="locationBtn" aria-label="Choose city"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg><span id="currentCity">All cities</span><span class="chevron">⌄</span></button>
+      <button class="icon-btn search-trigger" id="searchBtn" aria-label="Search events"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+      <a href="#events" class="btn primary nav-cta">Book tickets</a>
+      <a href="#profile" class="btn outline account-link" id="accountLink" aria-label="Sign in or view profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21v-2a7.5 7.5 0 0 1 15 0v2"/></svg><span id="accountLabel">Sign in</span></a>
+      <button id="mobileMenu" class="icon-btn menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-label="Featured experiences">
+    <div class="hero-picture" id="heroPicture"></div><div class="hero-shade"></div>
+    <div class="shell hero-inner">
+      <div class="hero-copy"><div class="eyebrow"><span></span><span id="heroLabel">WHERE CULTURE MEETS WELLNESS</span></div>
+      <h1 id="heroTitle">Find your <em>harmony</em><br> in every moment.</h1>
+      <p id="heroDescription">Discover meaningful spiritual conversations, soul-stirring melodies and mindful movement — experiences that bring us together.</p>
+      <div class="hero-buttons"><a class="btn primary" id="heroAction" href="#events">Explore events</a><a href="#experiences" class="btn outline"><span class="play-icon">✧</span> Discover the hive</a></div>
+      <div class="hero-caption"><span class="small-line"></span> A space for every belief, rhythm & body.</div></div>
+      <div class="hero-feature"><span class="hero-feature-dot"></span><div><small>EXPLORE THE EXPERIENCE</small><strong id="heroFeature">An evening of timeless melodies</strong></div></div>
+      <div class="hero-controls"><button id="prevHero" aria-label="Previous feature">‹</button><div id="heroDots" aria-label="Featured slide navigation"></div><button id="nextHero" aria-label="Next feature">›</button></div>
+    </div>
+  </section>
+  <section class="shell section experiences" id="experiences">
+    <div class="section-heading centered"><div class="eyebrow center"><span></span> THREE PATHS, ONE HIVE <span></span></div><h2>Gather. Listen. <em>Grow.</em></h2><p>Choose an experience that speaks to you.</p></div>
+    <div class="category-grid">
+      <button class="category-card" data-category="Spiritual" style="--cat-image:url('assets/images/10dce9f9d9dd74e98f8c.webp')"><span class="category-content"><span class="category-kicker">WISDOM & REFLECTION</span><strong>Spiritual Speeches</strong><span>Inspiring voices from diverse faiths and traditions.</span><span class="category-link">Explore talks <span>↗</span></span></span></button>
+      <button class="category-card" data-category="Music & Dance" style="--cat-image:url('assets/images/720a70ff769cf12d40ec.webp')"><span class="category-content"><span class="category-kicker">ART & EXPRESSION</span><strong>Music & Dance</strong><span>Instrumental performances, classical dance and more.</span><span class="category-link">Explore performances <span>↗</span></span></span></button>
+      <button class="category-card" data-category="Yoga & Exercise" style="--cat-image:url('assets/images/99cf619b043006eef189.webp')"><span class="category-content"><span class="category-kicker">MOVEMENT & MINDFULNESS</span><strong>Yoga & Exercise</strong><span>Find your balance through movement, breath and wellbeing.</span><span class="category-link">Explore sessions <span>↗</span></span></span></button>
+    </div>
+  </section>
+  <section class="events-section" id="events"><div class="shell section">
+    <div class="section-heading with-actions"><div><div class="eyebrow"><span></span> MAKE A MOMENT</div><h2>Upcoming <em>events</em></h2><p>Discover experiences by interest, city or date.</p></div><button class="btn outline" id="savedToggle"><span id="savedSymbol">♡</span> Saved events <span id="savedCount"></span></button></div>
+    <div class="event-tools">
+      <div class="filter-tabs" id="categoryTabs" role="group" aria-label="Filter events"></div>
+      <div class="field-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="eventSearch" type="search" placeholder="Search events or artists" aria-label="Search events"></div>
+      <div class="date-filters"><select id="dateFilter" aria-label="Filter by month"><option value="all">Any date</option></select><select id="dayFilter" aria-label="Filter by day" disabled><option value="all">Any day</option></select></div>
+    </div>
+    <section id="spiritualPhotoSection" class="spiritual-photo-section" hidden aria-labelledby="spiritualPhotoTitle">
+      <div class="spiritual-photo-heading"><h3 id="spiritualPhotoTitle">Spiritual Speakers</h3><p>Meet the speakers and explore illustrative sessions. Dates, venues and prices are examples; no speaker participation is confirmed.</p></div>
+      <div id="spiritualEventPhotos" class="speaker-cards"></div>
+    </section>
+    <section id="musicArtistSection" class="spiritual-photo-section" hidden aria-labelledby="musicArtistTitle">
+      <div class="spiritual-photo-heading"><h3 id="musicArtistTitle">Instrumental Musicians</h3><p>Discover Hindustani and Carnatic flute artists. All performance dates, venues and prices are illustrative.</p></div>
+      <div id="musicArtistProfiles" class="speaker-cards"></div>
+      <div class="spiritual-photo-heading artist-subheading"><h3>Classical Dancers</h3><p>Explore the rich traditions of Bharatanrityam, Bharatanatyam and Odissi through sample event listings.</p></div>
+      <div id="danceArtistProfiles" class="speaker-cards"></div>
+    </section>
+    <section id="yogaArtistSection" class="spiritual-photo-section" hidden aria-labelledby="yogaArtistTitle">
+      <div class="spiritual-photo-heading"><h3 id="yogaArtistTitle">Yoga &amp; Wellness Teachers</h3><p>Discover yoga, meditation and breathwork teachers. The proposed sessions, venues and prices are illustrative, not confirmed appearances.</p></div>
+      <div id="yogaArtistProfiles" class="speaker-cards"></div>
+    </section>
+    <div class="results-line"><span id="resultsCount"></span><span class="demo-label">Sample event listings</span></div>
+    <h3 id="additionalEventsHeading" class="additional-events-heading" hidden>Other sample listings</h3><div id="eventGrid" class="event-grid"></div><div class="empty-state" id="emptyEvents" hidden><h3>No events found</h3><p>Try a different city, category or search.</p><button class="btn primary" id="resetFilters">Clear filters</button></div>
+    <div class="more-wrap"><button class="btn outline" id="viewAll">View all events</button></div>
+  </div></section>
+  <section class="shell section people-section" id="people">
+    <div class="section-heading with-actions"><div><div class="eyebrow"><span></span> MEET THE PEOPLE</div><h2>Voices, artists & <em>guides</em></h2><p>Explore the people and traditions behind each experience.</p></div><span class="demo-label" id="profileLabel">Speaker photos</span></div>
+    <div class="filter-tabs profile-tabs" id="profileTabs" role="group" aria-label="Filter profiles"></div>
+    <div class="people-grid" id="peopleGrid"></div>
+    <section id="otherSpeakerSection" class="other-speakers" hidden><h3>More speakers</h3><p>Previously selected names. Portraits are not assigned until confirmed.</p><div id="otherSpeakerGrid" class="speaker-cards"></div></section>
+    <section id="otherArtistSection" class="other-speakers" hidden><h3>Other illustrative profiles</h3><p>Fictional examples of additional acts and instruments in the Harmony Hive preview.</p><div id="otherArtistGrid" class="people-grid"></div></section>
+    <div class="people-note" id="peopleNote">Speaker profiles are for exploration. All event details and prices are sample listings; bookings are simulated.</div>
+  </section>
+  <section class="about-section" id="about"><div class="shell about-inner"><div class="about-art"><img src="assets/images/6f1470206b7f73ae854c.webp" alt="Harmony Hive — Together in Balance"></div><div><div class="eyebrow"><span></span> ABOUT HARMONY HIVE</div><h2>Many traditions.<br><em>One shared humanity.</em></h2><p>Harmony Hive is a place to discover experiences that nourish the mind, celebrate artistic expression and support a balanced life. We welcome people from every faith, background and level of experience.</p><a href="#events" class="btn primary">Find your experience</a></div></div></section>
+</main>
+<footer><div class="shell footer-content"><div class="footer-brand"><a href="#" class="brand footer-mark"><img src="assets/images/e517ca15e95c28121819.webp" alt=""><span><strong>Harmony</strong><small>H I V E</small></span></a><p>Together in balance.</p></div><div><h3>Discover</h3><a href="#experiences">Experiences</a><a href="#events">Upcoming events</a><a href="#people">Speakers & artists</a></div><div><h3>Experiences</h3><button data-category="Spiritual">Spiritual speeches</button><button data-category="Music & Dance">Music & dance</button><button data-category="Yoga & Exercise">Yoga & exercise</button></div><div><h3>Your Harmony Hive</h3><a href="#profile" id="footerAccount">Sign in / My profile</a><button id="footerBookings">My bookings</button><button id="footerSaved">Saved events</button><a href="#about">About us</a></div></div><div class="shell footer-bottom"><span>© 2026 Harmony Hive</span><span>Website preview · Sample listings, no real transactions</span></div></footer>
+<dialog id="dialog"><div id="dialogContent"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</template>
+<script src="backend/storage.js"></script>
+<script src="backend/account.js"></script>
+<script src="frontend/data.js"></script>
+<script src="frontend/app.js"></script>
+</body>
+</html>
